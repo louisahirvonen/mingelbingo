@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>Mingelbingo – Louisa 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --lime: #c6f432;
+    --pink: #ff4fb8;
+    --purple: #8b3dff;
+    --orange: #ff6b1a;
+    --blue: #3d5cff;
+    --mint: #3ef0b0;
+    --yellow: #ffe14d;
+    --red: #ff3b4f;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated background blobs */
+  .blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.55;
+    animation: float 18s ease-in-out infinite alternate;
+  }
+  .blob.b1 { width: 60vmax; height: 60vmax; background: var(--purple); top: -25vmax; left: -20vmax; }
+  .blob.b2 { width: 45vmax; height: 45vmax; background: var(--pink); bottom: -15vmax; right: -15vmax; animation-delay: -6s; }
+  .blob.b3 { width: 30vmax; height: 30vmax; background: var(--blue); top: 40%; left: 50%; animation-delay: -12s; opacity: 0.4; }
+  @keyframes float {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(6vmax, 4vmax) scale(1.1); }
+    100% { transform: translate(-4vmax, 8vmax) scale(0.95); }
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 12px 48px;
+  }
+
+  /* Header */
+  header { position: relative; margin-bottom: 22px; padding: 0 4px; }
+  .eyebrow {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    background: var(--lime);
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transform: rotate(-3deg);
+  }
+  h1 {
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-size: clamp(3.2rem, 15vw, 6.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    margin: 14px 0 0;
+    text-transform: uppercase;
+  }
+  h1 .l1 { display: block; color: #fff; }
+  h1 .l2 {
+    display: block;
+    background: linear-gradient(90deg, var(--pink), var(--orange) 50%, var(--yellow));
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+  }
+  .year {
+    position: absolute;
+    right: 4px;
+    top: 6px;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(1.1rem, 5vw, 1.8rem);
+    color: #000;
+    background: var(--mint);
+    width: clamp(64px, 18vw, 96px);
+    height: clamp(64px, 18vw, 96px);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    transform: rotate(12deg);
+    box-shadow: 0 8px 30px rgba(62, 240, 176, 0.35);
+    animation: spin 14s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(372deg); } }
+  .intro {
+    margin: 16px 0 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(255,255,255,0.82);
+    max-width: 520px;
+  }
+  .intro b { color: var(--lime); }
+
+  /* Progress */
+  .progress {
+    display: flex; align-items: center; gap: 12px;
+    margin: 18px 4px 16px;
+  }
+  .bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; }
+  .bar span {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--lime), var(--mint));
+    border-radius: 999px;
+    transition: width 0.5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .count { font-family: "Archivo Black", sans-serif; font-size: 1rem; min-width: 52px; text-align: right; }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .cell {
+    --c: var(--lime);
+    --ink: #000;
+    position: relative;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 14px;
+    padding: 9px 8px 8px;
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.35s, border-color 0.35s, transform 0.25s, color 0.35s;
+    animation: pop-in 0.5s cubic-bezier(.2,.9,.3,1.3) backwards;
+  }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
+  .cell::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--c);
+    transition: height 0.35s;
+  }
+  .num {
+    font-family: "Archivo Black", sans-serif;
+    font-size: 0.7rem;
+    color: var(--c);
+    margin-bottom: 4px;
+    transition: color 0.35s;
+  }
+  .statement {
+    font-weight: 800;
+    font-size: 0.74rem;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    flex: 1;
+  }
+  .cell input {
+    width: 100%;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    font: 700 0.8rem "Inter", sans-serif;
+    padding: 7px 7px;
+    color: inherit;
+    transition: background 0.35s;
+  }
+  .cell input::placeholder { color: rgba(255,255,255,0.4); font-weight: 500; }
+  .cell input:focus { outline: 2px solid var(--c); outline-offset: 1px; }
+
+  /* Filled: whole card goes full colour */
+  .cell.filled {
+    background: var(--c);
+    border-color: var(--c);
+    color: var(--ink);
+    transform: rotate(var(--tilt, 0deg));
+  }
+  .cell.filled .num { color: var(--ink); opacity: 0.6; }
+  .cell.filled input { background: rgba(0,0,0,0.12); }
+  .cell.filled input::placeholder { color: rgba(0,0,0,0.4); }
+  .cell.filled input:focus { outline-color: var(--ink); }
+  .cell.filled::after {
+    content: "✓";
+    position: absolute;
+    right: 7px; top: 5px;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 0.85rem;
+  }
+  .cell.just-filled { animation: bounce 0.45s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes bounce { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1) rotate(var(--tilt, 0deg)); } }
+
+  .cell.win {
+    box-shadow: 0 0 0 3px #fff, 0 0 28px var(--c);
+    z-index: 3;
+  }
+
+  /* Status / banner */
+  .status {
+    margin: 26px 0 18px;
+    text-align: center;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(1.6rem, 8vw, 2.6rem);
+    letter-spacing: -0.02em;
+    min-height: 1.2em;
+    text-transform: uppercase;
+  }
+  .status.hit {
+    background: linear-gradient(90deg, var(--lime), var(--mint), var(--pink), var(--orange), var(--lime));
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 300% 0; } }
+  .status.hint { font-family: "Inter", sans-serif; font-weight: 700; font-size: 0.95rem; text-transform: none; color: rgba(255,255,255,0.6); }
+
+  .actions { text-align: center; }
+  button {
+    font: 800 0.8rem "Inter", sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 11px 22px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  button:hover { background: #fff; color: #000; }
+
+  canvas#confetti { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+
+  @media (min-width: 600px) {
+    main { padding-top: 48px; }
+    .grid { gap: 10px; }
+    .cell { padding: 14px 12px 12px; min-height: 160px; border-radius: 18px; }
+    .statement { font-size: 0.95rem; }
+    .cell input { font-size: 0.92rem; padding: 8px 9px; }
+    .num { font-size: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  <div class="grain"></div>
+  <canvas id="confetti"></canvas>
+
+  <main>
+    <header>
+      <span class="eyebrow">Louisas födelsedag</span>
+      <h1><span class="l1">Mingel</span><span class="l2">Bingo</span></h1>
+      <div class="year">2026</div>
+      <p class="intro">Hitta någon som passar in på varje ruta och skriv deras namn. <b>Fyra i rad</b> – vågrätt, lodrätt eller diagonalt – är BINGO.</p>
+    </header>
+
+    <div class="progress">
+      <div class="bar"><span id="bar"></span></div>
+      <div class="count" id="count">0/16</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="status" id="status"></div>
+    <div class="actions"><button id="reset">Rensa brickan</button></div>
+  </main>
+
+<script>
+  const statements = [
+    "Har rest utomlands med Louisa",
+    "Har pluggat med Louisa",
+    "Tränar pole dancing",
+    "Har känt Louisa i mer än 5 år",
+    "Har bott utomlands",
+    "Tycker råttor är gulliga",
+    "Är hemma hos Louisa för första gången",
+    "Har pluggat modersmål",
+    "Är ingenjör",
+    "Kan berätta historien om hur Louisa träffade Mattias",
+    "Kan förklara hur en LLM funkar",
+    "Har varit i Asien",
+    "Kom hit med sin partner",
+    "Vet hur man använder ett spritkök",
+    "Har inte pluggat på KTH",
+    "Föddes innan 2000"
+  ];
+
+  // [colour, ink colour on top of it]
+  const palette = [
+    ["var(--lime)", "#000"], ["var(--pink)", "#000"], ["var(--purple)", "#fff"], ["var(--orange)", "#000"],
+    ["var(--blue)", "#fff"], ["var(--mint)", "#000"], ["var(--yellow)", "#000"], ["var(--red)", "#fff"]
+  ];
+  const tilts = [-1.5, 1, -0.5, 1.5, 0.8, -1.2, 1.3, -0.8];
+
+  const STORAGE_KEY = "louisa-mingelbingo";
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) {}
+
+  const lines = [];
+  for (let i = 0; i < 4; i++) {
+    lines.push([0, 1, 2, 3].map(j => i * 4 + j));
+    lines.push([0, 1, 2, 3].map(j => j * 4 + i));
+  }
+  lines.push([0, 5, 10, 15], [3, 6, 9, 12]);
+
+  const grid = document.getElementById("grid");
+  const statusEl = document.getElementById("status");
+  const cells = [], inputs = [];
+
+  statements.forEach((text, i) => {
+    const [c, ink] = palette[(i + Math.floor(i / 4) * 2) % palette.length];
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    cell.style.setProperty("--c", c);
+    cell.style.setProperty("--ink", ink);
+    cell.style.setProperty("--tilt", tilts[(i * 3) % tilts.length] + "deg");
+    cell.style.animationDelay = (i * 35) + "ms";
+
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = "#" + String(i + 1).padStart(2, "0");
+    const s = document.createElement("div");
+    s.className = "statement";
+    s.textContent = text;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Namn…";
+    input.autocomplete = "off";
+    input.value = saved[i] || "";
+    input.addEventListener("input", () => update(i));
+
+    cell.append(num, s, input);
+    grid.append(cell);
+    cells.push(cell);
+    inputs.push(input);
+  });
+
+  let prevBingos = null, prevFilled = inputs.map(inp => !!inp.value.trim());
+
+  function update(changed) {
+    const values = inputs.map(inp => inp.value.trim());
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs.map(inp => inp.value))); } catch (e) {}
+
+    const winning = new Set();
+    let bingos = 0;
+    lines.forEach(line => {
+      if (line.every(i => values[i])) { bingos++; line.forEach(i => winning.add(i)); }
+    });
+
+    cells.forEach((cell, i) => {
+      const isFilled = !!values[i];
+      cell.classList.toggle("filled", isFilled);
+      cell.classList.toggle("win", winning.has(i));
+      if (i === changed && isFilled && !prevFilled[i]) {
+        cell.classList.remove("just-filled"); void cell.offsetWidth; cell.classList.add("just-filled");
+      }
+      prevFilled[i] = isFilled;
+    });
+
+    const filled = values.filter(Boolean).length;
+    document.getElementById("bar").style.width = (filled / 16 * 100) + "%";
+    document.getElementById("count").textContent = filled + "/16";
+
+    if (filled === 16) setStatus("Full bricka 🏆", true);
+    else if (bingos > 0) setStatus(bingos === 1 ? "Bingo!" : `Bingo ×${bingos}!`, true);
+    else setStatus(filled === 0 ? "Dags att mingla ✨" : `${4 - Math.max(...lines.map(l => l.filter(i => values[i]).length))} kvar till bingo`, false);
+
+    if (prevBingos !== null && bingos > prevBingos) burst(filled === 16 ? 260 : 160);
+    if (prevBingos !== null && filled === 16 && bingos === prevBingos) burst(260);
+    prevBingos = bingos;
+  }
+
+  function setStatus(text, hit) {
+    statusEl.textContent = text;
+    statusEl.className = "status " + (hit ? "hit" : "hint");
+  }
+
+  document.getElementById("reset").addEventListener("click", () => {
+    if (confirm("Vill du rensa alla namn?")) {
+      inputs.forEach(inp => inp.value = "");
+      prevBingos = 0;
+      update();
+    }
+  });
+
+  // Confetti
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  let pieces = [], running = false;
+  const colors = ["#c6f432", "#ff4fb8", "#8b3dff", "#ff6b1a", "#3d5cff", "#3ef0b0", "#ffe14d"];
+  function resize() { canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; }
+  addEventListener("resize", resize); resize();
+
+  function burst(n) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const d = devicePixelRatio;
+    for (let k = 0; k < n; k++) {
+      pieces.push({
+        x: canvas.width / 2, y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 22 * d, vy: (Math.random() * -18 - 6) * d,
+        w: (6 + Math.random() * 8) * d, h: (10 + Math.random() * 10) * d,
+        r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.4,
+        color: colors[k % colors.length], life: 0
+      });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    const d = devicePixelRatio;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.vy += 0.55 * d; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.life * 0.15)));
+      ctx.restore();
+    });
+    pieces = pieces.filter(p => p.y < canvas.height + 40 * d);
+    if (pieces.length) requestAnimationFrame(tick);
+    else { running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+  }
+
+  update();
+</script>
+</body>
+</html>
