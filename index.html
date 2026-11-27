@@ -46,10 +46,10 @@
   }
   h1 {
     margin: 0;
-    font-family: var(--display); font-variation-settings: 'wdth' 82;
+    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14;
     font-weight: 800;
     font-size: clamp(3.4rem, 16vw, 7rem);
-    line-height: .84; letter-spacing: -.045em;
+    line-height: .84; letter-spacing: -.035em;
   }
   h1 em { font-style: normal; color: var(--lime); }
   .lede { margin: 16px 0 0; font-size: 1.05rem; line-height: 1.45; opacity: .7; max-width: 34ch; }
@@ -57,7 +57,7 @@
   .progress { display: flex; align-items: center; gap: 12px; padding: 0 6px; margin-bottom: 14px; }
   .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
   .bar span { display: block; height: 100%; width: 0; background: var(--lime); border-radius: 99px; transition: width .4s ease; }
-  .count { font-family: var(--display); font-variation-settings: 'wdth' 82; font-weight: 800; font-size: 1rem; min-width: 3ch; text-align: right; }
+  .count { font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800; font-size: 1rem; min-width: 3ch; text-align: right; }
 
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .cell {
@@ -72,7 +72,7 @@
     animation: rise .5s ease-out both;
   }
   .num {
-    font-family: var(--display); font-variation-settings: 'wdth' 82; font-weight: 800;
+    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800;
     font-size: .8rem; opacity: .4; margin-bottom: 6px;
   }
   .statement { flex: 1; font-weight: 700; font-size: .78rem; line-height: 1.2; overflow-wrap: break-word; }
@@ -98,9 +98,9 @@
 
   .status {
     margin: 32px 6px 20px;
-    font-family: var(--display); font-variation-settings: 'wdth' 82; font-weight: 800;
+    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800;
     font-size: clamp(2.2rem, 11vw, 4rem);
-    line-height: .9; letter-spacing: -.04em;
+    line-height: .9; letter-spacing: -.03em;
     min-height: 1em;
   }
   .status.hint { font-family: var(--body); font-variation-settings: normal; font-weight: 500; font-size: 1rem; letter-spacing: 0; opacity: .6; }
