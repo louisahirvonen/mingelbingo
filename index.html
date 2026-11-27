@@ -11,11 +11,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #0B0B0F; --paper: #F4F1EA; --lime: #D2F65A; --pink: #FF5FA2;
+    --ink: #0B0B0F; --paper: #F4F1EA; --lime: #D2F65A; --pink: #FF5FA2; --coral: #FF6B5B;
     --soft: rgba(244, 241, 234, .12);
     --line: rgba(244, 241, 234, .16);
     --display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
     --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --dvs: 'wdth' 82, 'opsz' 14;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--ink); }
@@ -32,55 +33,71 @@
   }
 
   main {
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: calc(36px + env(safe-area-inset-top)) 14px calc(48px + env(safe-area-inset-bottom));
+    padding: calc(44px + env(safe-area-inset-top)) 20px calc(56px + env(safe-area-inset-bottom));
   }
 
-  header { padding: 0 6px; margin-bottom: 28px; animation: rise .6s ease-out both; }
-  .kicker {
-    margin: 0 0 12px;
-    font-weight: 700; font-size: .8rem;
-    text-transform: uppercase; letter-spacing: .16em;
-    color: var(--lime);
-  }
+  header { margin-bottom: 28px; animation: rise .6s ease-out both; }
   h1 {
     margin: 0;
-    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14;
+    font-family: var(--display); font-variation-settings: var(--dvs);
     font-weight: 800;
     font-size: clamp(3.4rem, 16vw, 7rem);
     line-height: .84; letter-spacing: -.035em;
   }
   h1 em { font-style: normal; color: var(--lime); }
-  .lede { margin: 16px 0 0; font-size: 1.05rem; line-height: 1.45; opacity: .7; max-width: 34ch; }
+  .lede { margin: 18px 0 0; font-size: 1.05rem; line-height: 1.5; opacity: .7; max-width: 36ch; }
 
-  .progress { display: flex; align-items: center; gap: 12px; padding: 0 6px; margin-bottom: 14px; }
-  .bar { flex: 1; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
-  .bar span { display: block; height: 100%; width: 0; background: var(--lime); border-radius: 99px; transition: width .4s ease; }
-  .count { font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800; font-size: 1rem; min-width: 3ch; text-align: right; }
+  /* Sticky progress bar */
+  .sticky {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; gap: 16px;
+    margin: 0 -20px 16px;
+    padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+    background: rgba(11, 11, 15, .88);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .minimap { display: grid; grid-template-columns: repeat(4, 13px); gap: 4px; flex: none; }
+  .minimap button {
+    width: 13px; height: 13px; padding: 0; border: 0; border-radius: 4px;
+    background: var(--soft); cursor: pointer;
+    transition: background-color .3s;
+  }
+  .minimap button.filled { background: var(--lime); }
+  .minimap button.win { background: var(--pink); }
+  .progress-text { flex: 1; min-width: 0; }
+  .count { font-family: var(--display); font-variation-settings: var(--dvs); font-weight: 800; font-size: 1.5rem; line-height: 1; letter-spacing: -.02em; }
+  .sub { font-size: .9rem; opacity: .6; margin-top: 3px; }
+  .sub.hit { opacity: 1; color: var(--lime); font-weight: 700; }
+  .bar { display: none; }
 
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  /* Board — phone: roomy list */
+  .grid { display: flex; flex-direction: column; gap: 10px; }
   .cell {
     position: relative;
-    display: flex; flex-direction: column;
-    min-height: 136px;
-    padding: 10px 9px 9px;
-    border-radius: 18px;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 12px;
+    align-items: start;
+    padding: 18px 18px 16px;
+    border-radius: 20px;
     border: 2px solid var(--line);
-    background: transparent;
+    scroll-margin-top: 90px;
     transition: background-color .3s, border-color .3s, color .3s;
     animation: rise .5s ease-out both;
   }
   .num {
-    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800;
-    font-size: .8rem; opacity: .4; margin-bottom: 6px;
+    grid-row: span 3;
+    font-family: var(--display); font-variation-settings: var(--dvs); font-weight: 800;
+    font-size: 1rem; line-height: 1.5; opacity: .4;
   }
-  .statement { flex: 1; font-weight: 700; font-size: .78rem; line-height: 1.2; overflow-wrap: break-word; }
+  .statement { font-weight: 700; font-size: 1.1rem; line-height: 1.3; }
   .cell input {
-    width: 100%; margin-top: 10px;
-    font: 700 .85rem var(--body);
+    width: 100%; margin-top: 12px;
+    font: 700 16px var(--body); /* ≥16px stops iOS from zooming in */
     color: inherit;
-    padding: 6px 0 4px;
+    padding: 6px 0;
     border: 0; border-bottom: 2px solid var(--line);
     border-radius: 0;
     background: transparent;
@@ -89,48 +106,69 @@
   }
   .cell input::placeholder { color: rgba(244, 241, 234, .3); font-weight: 500; }
   .cell input:focus { border-bottom-color: var(--lime); }
+  .msg { display: none; margin-top: 8px; font-size: .85rem; font-weight: 700; color: var(--coral); }
 
   .cell.filled { background: var(--lime); border-color: var(--lime); color: var(--ink); }
   .cell.filled input { border-bottom-color: rgba(11, 11, 15, .2); }
   .cell.filled input:focus { border-bottom-color: var(--ink); }
   .cell.win { background: var(--pink); border-color: var(--pink); }
+  .cell.dupe { border-color: var(--coral); }
+  .cell.dupe input { border-bottom-color: var(--coral); }
+  .cell.dupe .msg { display: block; }
   .cell.just-filled { animation: popIn .35s cubic-bezier(.3, 1.5, .5, 1); }
 
   .status {
-    margin: 32px 6px 20px;
-    font-family: var(--display); font-variation-settings: 'wdth' 82, 'opsz' 14; font-weight: 800;
-    font-size: clamp(2.2rem, 11vw, 4rem);
+    margin: 36px 0 20px;
+    font-family: var(--display); font-variation-settings: var(--dvs); font-weight: 800;
+    font-size: clamp(2.6rem, 13vw, 4rem);
     line-height: .9; letter-spacing: -.03em;
-    min-height: 1em;
+    color: var(--lime);
   }
-  .status.hint { font-family: var(--body); font-variation-settings: normal; font-weight: 500; font-size: 1rem; letter-spacing: 0; opacity: .6; }
-  .status.hit { color: var(--lime); animation: popIn .45s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .status:empty { display: none; }
+  .status.pop { animation: popIn .45s cubic-bezier(.3, 1.5, .5, 1) both; }
 
   .btn {
-    margin-left: 6px;
+    margin-top: 28px;
     font: 700 .95rem var(--body);
     color: var(--paper);
     background: transparent;
     border: 0; border-radius: 999px;
     box-shadow: inset 0 0 0 2px rgba(244, 241, 234, .3);
-    padding: .75em 1.4em;
+    padding: .8em 1.5em;
     cursor: pointer;
     transition: transform .15s, box-shadow .2s;
   }
+  .status:not(:empty) + .btn { margin-top: 0; }
   .btn:hover { box-shadow: inset 0 0 0 2px var(--paper); }
   .btn:active { transform: scale(.97); }
 
   canvas { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
 
   @keyframes rise { from { transform: translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes popIn { 0% { transform: scale(.88); } 70% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes popIn { 0% { transform: scale(.94); } 70% { transform: scale(1.02); } 100% { transform: scale(1); } }
 
-  @media (min-width: 600px) {
-    main { padding-top: 64px; }
-    .grid { gap: 10px; }
-    .cell { min-height: 168px; padding: 14px 13px 12px; border-radius: 22px; }
-    .statement { font-size: .98rem; }
-    .cell input { font-size: .95rem; }
+  /* Board — larger screens: 4×4 grid */
+  @media (min-width: 700px) {
+    main { padding-top: 72px; }
+    .sticky { position: static; margin: 0 0 16px; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .minimap { display: none; }
+    .progress-text { display: flex; align-items: center; gap: 14px; flex-direction: row-reverse; }
+    .bar { display: block; flex: 1; height: 6px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; background: var(--lime); border-radius: 99px; transition: width .4s ease; }
+    .count { font-size: 1rem; }
+    .sub { display: none; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cell {
+      display: flex; flex-direction: column;
+      min-height: 176px;
+      padding: 14px 13px 12px;
+      border-radius: 22px;
+    }
+    .num { font-size: .8rem; margin-bottom: 6px; line-height: 1; }
+    .statement { flex: 1; font-size: .98rem; line-height: 1.22; }
+    .cell input { font-size: .95rem; margin-top: 10px; padding: 5px 0; }
+    .msg { font-size: .75rem; margin-top: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -141,14 +179,17 @@
   <canvas id="confetti"></canvas>
   <main>
     <header>
-      <p class="kicker">Louisas födelsedag</p>
       <h1>Mingel<em>bingo</em></h1>
-      <p class="lede">Hitta någon som passar in på varje ruta och skriv deras namn. Fyra i rad – vågrätt, lodrätt eller diagonalt – är bingo.</p>
+      <p class="lede">Hitta någon som passar in på varje ruta och skriv deras namn. Varje person får bara stå på en ruta. Fyra i rad – vågrätt, lodrätt eller diagonalt – är bingo.</p>
     </header>
 
-    <div class="progress">
-      <div class="bar"><span id="bar"></span></div>
-      <div class="count" id="count">0/16</div>
+    <div class="sticky">
+      <div class="minimap" id="minimap" aria-hidden="true"></div>
+      <div class="progress-text">
+        <div class="count" id="count">0/16</div>
+        <div class="sub" id="sub"></div>
+        <div class="bar"><span id="bar"></span></div>
+      </div>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -178,8 +219,12 @@
   ];
 
   const STORAGE_KEY = "louisa-mingelbingo";
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) {}
+  let names = [], stamps = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(raw)) names = raw;                       // older save format
+    else if (raw) { names = raw.names || []; stamps = raw.stamps || []; }
+  } catch (e) {}
 
   const lines = [];
   for (let i = 0; i < 4; i++) {
@@ -189,13 +234,15 @@
   lines.push([0, 5, 10, 15], [3, 6, 9, 12]);
 
   const grid = document.getElementById("grid");
+  const minimap = document.getElementById("minimap");
   const statusEl = document.getElementById("status");
-  const cells = [], inputs = [];
+  const subEl = document.getElementById("sub");
+  const cells = [], inputs = [], dots = [], msgs = [];
 
   statements.forEach((text, i) => {
     const cell = document.createElement("div");
     cell.className = "cell";
-    cell.style.animationDelay = (120 + i * 30) + "ms";
+    cell.style.animationDelay = (120 + i * 25) + "ms";
     const num = document.createElement("div");
     num.className = "num";
     num.textContent = String(i + 1).padStart(2, "0");
@@ -206,66 +253,92 @@
     input.type = "text";
     input.placeholder = "Namn";
     input.autocomplete = "off";
-    input.value = saved[i] || "";
-    input.addEventListener("input", () => update(i));
-    cell.append(num, s, input);
+    input.autocapitalize = "words";
+    input.enterKeyHint = "next";
+    input.value = names[i] || "";
+    input.addEventListener("input", () => { stamps[i] = Date.now(); update(i); });
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); (inputs[i + 1] || input).focus(); if (!inputs[i + 1]) input.blur(); }
+    });
+    const msg = document.createElement("div");
+    msg.className = "msg";
+    cell.append(num, s, input, msg);
     grid.append(cell);
-    cells.push(cell);
-    inputs.push(input);
+    cells.push(cell); inputs.push(input); msgs.push(msg);
+
+    const dot = document.createElement("button");
+    dot.tabIndex = -1;
+    dot.addEventListener("click", () => cell.scrollIntoView({ behavior: "smooth", block: "start" }));
+    minimap.append(dot);
+    dots.push(dot);
   });
 
+  const norm = v => v.trim().toLocaleLowerCase("sv").replace(/\s+/g, " ");
+
   let prevBingos = null;
-  const prevFilled = inputs.map(inp => !!inp.value.trim());
+  const prevFilled = inputs.map(() => false);
 
   function update(changed) {
-    const values = inputs.map(inp => inp.value.trim());
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs.map(inp => inp.value))); } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ names: inputs.map(i => i.value), stamps })); } catch (e) {}
+
+    // A name only counts on the square where it was written first.
+    const keys = inputs.map(inp => norm(inp.value));
+    const owner = {};
+    keys.forEach((k, i) => {
+      if (!k) return;
+      const o = owner[k];
+      if (o === undefined || (stamps[i] || 0) < (stamps[o] || 0)) owner[k] = i;
+    });
+    const valid = keys.map((k, i) => !!k && owner[k] === i);
+    const dupe = keys.map((k, i) => !!k && owner[k] !== i);
 
     const winning = new Set();
     let bingos = 0;
     lines.forEach(line => {
-      if (line.every(i => values[i])) { bingos++; line.forEach(i => winning.add(i)); }
+      if (line.every(i => valid[i])) { bingos++; line.forEach(i => winning.add(i)); }
     });
 
     cells.forEach((cell, i) => {
-      const isFilled = !!values[i];
-      cell.classList.toggle("filled", isFilled);
+      cell.classList.toggle("filled", valid[i]);
       cell.classList.toggle("win", winning.has(i));
-      if (i === changed && isFilled && !prevFilled[i]) {
+      cell.classList.toggle("dupe", dupe[i]);
+      msgs[i].textContent = dupe[i] ? `${inputs[owner[keys[i]]].value.trim()} står redan på ruta ${String(owner[keys[i]] + 1).padStart(2, "0")}` : "";
+      dots[i].className = winning.has(i) ? "win" : valid[i] ? "filled" : "";
+      if (i === changed && valid[i] && !prevFilled[i]) {
         cell.style.animationDelay = "0ms";
         cell.classList.remove("just-filled"); void cell.offsetWidth; cell.classList.add("just-filled");
       }
-      prevFilled[i] = isFilled;
+      prevFilled[i] = valid[i];
     });
 
-    const filled = values.filter(Boolean).length;
+    const filled = valid.filter(Boolean).length;
     document.getElementById("bar").style.width = (filled / 16 * 100) + "%";
     document.getElementById("count").textContent = filled + "/16";
 
-    if (filled === 16) setStatus("Full bricka!", true);
-    else if (bingos > 0) setStatus(bingos === 1 ? "Bingo!" : `Bingo ×${bingos}`, true);
-    else if (filled === 0) setStatus("Dags att mingla.", false);
-    else {
-      const best = Math.max(...lines.map(l => l.filter(i => values[i]).length));
-      setStatus(`${4 - best} kvar till bingo.`, false);
+    let big = "", sub = "", hit = false;
+    if (filled === 16) { big = sub = "Full bricka!"; hit = true; }
+    else if (bingos > 0) { big = sub = bingos === 1 ? "Bingo!" : `Bingo ×${bingos}`; hit = true; }
+    else if (filled > 0) {
+      const best = Math.max(...lines.map(l => l.filter(i => valid[i]).length));
+      sub = `${4 - best} kvar till bingo`;
+    }
+    subEl.textContent = sub;
+    subEl.className = "sub" + (hit ? " hit" : "");
+    if (statusEl.textContent !== big) {
+      statusEl.textContent = big;
+      statusEl.classList.remove("pop"); void statusEl.offsetWidth; statusEl.classList.add("pop");
     }
 
-    if (prevBingos !== null && (bingos > prevBingos || (filled === 16 && changed !== undefined && !prevAll))) burst();
+    if (prevBingos !== null && bingos > prevBingos) burst();
     prevBingos = bingos;
-    prevAll = filled === 16;
-  }
-  let prevAll = false;
-
-  function setStatus(text, hit) {
-    if (statusEl.textContent === text) return;
-    statusEl.textContent = text;
-    statusEl.className = "status " + (hit ? "hit" : "hint");
   }
 
   document.getElementById("reset").addEventListener("click", () => {
     if (confirm("Vill du rensa alla namn?")) {
       inputs.forEach(inp => inp.value = "");
+      stamps = [];
       update();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   });
 
@@ -285,7 +358,7 @@
         x: canvas.width / 2, y: canvas.height * .5,
         vx: (Math.random() - .5) * 20 * d, vy: (Math.random() * -16 - 6) * d,
         s: (5 + Math.random() * 6) * d, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
-        round: Math.random() < .5, color: colors[k % colors.length], t: 0
+        round: Math.random() < .5, color: colors[k % colors.length]
       });
     }
     if (!running) { running = true; requestAnimationFrame(tick); }
@@ -294,7 +367,7 @@
     const d = devicePixelRatio;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     pieces.forEach(p => {
-      p.vy += .5 * d; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.t++;
+      p.vy += .5 * d; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.color;
       if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, Math.PI * 2); ctx.fill(); }
       else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
